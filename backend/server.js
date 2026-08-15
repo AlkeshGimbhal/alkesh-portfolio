@@ -166,10 +166,19 @@ app.get('/api/admin/stats', auth, async (_req, res) => {
   res.json({ views: stats?.views || 0, likes: stats?.likes || 0, unreadMessages: messages, projects });
 });
 
+
+// Serve frontend static files
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
-app.get('/admin', (_req, res) => res.sendFile(path.join(__dirname, '..', 'admin', 'index.html')));
-app.get('/admin/*splat', (_req, res) => res.sendFile(path.join(__dirname, '..', 'admin', 'index.html')));
-app.get('*splat', (_req, res) => res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html')));
+// Serve admin static files
+app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
+// Admin page
+app.get('/admin', (_req, res) =>
+  res.sendFile(path.join(__dirname, '..', 'admin', 'index.html'))
+);
+// Frontend fallback
+app.get('*splat', (_req, res) =>
+  res.sendFile(path.join(__dirname, '..', 'frontend', 'index.html'))
+);
 
 app.use((err, _req, res, _next) => { console.error(err); res.status(500).json({ message: 'Server error.' }); });
 
