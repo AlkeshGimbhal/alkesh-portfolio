@@ -117,7 +117,7 @@ h1 .outline { color:transparent; -webkit-text-stroke:1px var(--text); }
 .timeline-item{position:relative;padding:0 0 55px 45px;}.timeline-item:before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 15px var(--accent);}
 .timeline-date{font:10px "DM Mono";color:var(--accent);letter-spacing:1px;margin-bottom:10px;}.timeline-item h3{font:600 22px "Space Grotesk";margin-bottom:7px}.timeline-item h4{font-size:12px;color:var(--muted);margin-bottom:12px}.timeline-item p{color:var(--muted);font-size:13px;line-height:1.7;max-width:600px;}
 .contact{max-width:none;background:var(--surface);overflow:hidden;}
-.contact-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:var(--accent);filter:blur(180px);opacity:.1;right:-100px;bottom:-250px;}
+.contact-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:var(--accent);filter:blur(180px);opacity:.1;right:-100px;bottom:-250px;pointer-events:none;}
 .contact-layout{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10vw;padding-top:50px;}
 .contact-note{color:var(--muted);max-width:400px;font-size:14px;line-height:1.8;margin-top:30px;}
 .contact-form{display:flex;flex-direction:column;gap:24px;}
@@ -135,6 +135,14 @@ h1 .outline { color:transparent; -webkit-text-stroke:1px var(--text); }
 }
 @media(max-width:600px){
   .header{height:70px}.section{padding:100px 5vw}.section-label{top:30px;left:5vw}.hero{min-height:900px;padding-top:120px}.hero-small{font-size:10px}h1{font-size:19vw}.hero-bottom{gap:18px}.hero-role{font-size:14px}.hero-description{font-size:13px}.hero-buttons{flex-direction:column;align-items:stretch}.stats{gap:25px}.stat strong{font-size:38px}.skills-grid,.projects-grid{grid-template-columns:1fr}.skill-card{min-height:180px}.project-visual{height:250px}.project-content h3{font-size:25px}.footer{grid-template-columns:1fr}.socials{margin-top:10px}.copyright{grid-column:1!important}.image-caption{display:none}
+  .contact-form button{
+  position:relative;
+  z-index:2;
+  width:100%;
+  min-height:52px;
+  pointer-events:auto;
+  touch-action:manipulation;
+}
 }
 
 .engagement{display:flex;align-items:center;gap:10px;margin-top:30px}.engagement-stat,.like-btn{min-width:125px;display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--text)}.engagement-stat{cursor:default}.eng-icon{font-size:14px;color:var(--accent-2)}.engagement strong,.like-btn strong{font:600 14px "Space Grotesk"}.engagement small{font:9px "DM Mono";color:var(--muted);letter-spacing:1px}.like-btn{cursor:pointer;transition:.3s var(--ease)}.like-btn span{font-size:20px;line-height:1;color:#aaa}.like-btn:hover{border-color:#ffffff35;transform:translateY(-2px)}.like-btn.liked{border-color:#ff5c8a55;background:#ff5c8a0d}.like-btn.liked span{color:#ff5c8a;text-shadow:0 0 15px #ff5c8a}@media(max-width:600px){.engagement{width:100%}.engagement-stat,.like-btn{flex:1;justify-content:center}}
